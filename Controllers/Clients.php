@@ -27,31 +27,29 @@ class Clients extends Controller
         $this->loadView("addC");
     }
 
-    public function saveC()
-    {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $nom = $_POST['nom'];
-            $prenom = $_POST['prenom'];
-            $adresse = $_POST['adresse'];
-            
-            $this->loadModel("Client");
-            $sql = "INSERT INTO client (nom, prenom, adresse) VALUES (?, ?, ?)";
-            $query = $this->Client->conn->prepare($sql);
-            $query->execute([$nom, $prenom, $adresse]);
-            
-            header('Location: /MVC_FE/Clients/index');
-            exit();
-        }
-    }
-
-    public function deleteC($id)
-    {
+public function saveC()
+{
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $data = [
+            'nom' => $_POST['nom'],
+            'prenom' => $_POST['prenom'],
+            'adresse' => $_POST['adresse']
+        ];
+        
         $this->loadModel("Client");
-        $sql = "DELETE FROM client WHERE id = ?";
-        $query = $this->Client->conn->prepare($sql);
-        $query->execute([$id]);
+        $this->Client->create($data);
         
         header('Location: /MVC_FE/Clients/index');
         exit();
     }
+}
+
+public function deleteC($id)
+{
+    $this->loadModel("Client");
+    $this->Client->delete($id);
+    
+    header('Location: /MVC_FE/Clients/index');
+    exit();
+}
 }

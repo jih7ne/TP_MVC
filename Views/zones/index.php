@@ -11,8 +11,8 @@
     <td><?= $zone['nomZ'] ?></td>
     <td><?= $zone['VilleZ'] ?></td> 
     <td><?= $zone['Services_publics'] ?></td>
-    <td><a href="../zones/deleteZ/<?=$zone['idZ']?>">Supprimer</a></td>
-    <td><a href="../zones/getZ/<?=$zone['idZ']?>">Afficher</a></td>
+    <td><a href="/MVC_FE/zones/deleteZ/<?=$zone['idZ']?>">Supprimer</a></td>
+    <td><a href="/MVC_FE/zones/getZ/<?=$zone['idZ']?>">Afficher</a></td>
 <tr>
 <?php endforeach ?>
 </table>

@@ -2,20 +2,12 @@
 class Zone extends Model
 {
     public $table = "zone";
-
-    public function getOneZone($idZ)
+    protected $primaryKey = 'idZ';
+    public function getByVille($ville)
     {
-        $sql = "SELECT * FROM " . $this->table . " WHERE idZ = ?";
+        $sql = "SELECT * FROM " . $this->table . " WHERE villeZ = ?";
         $query = $this->conn->prepare($sql);
-        $query->execute([$idZ]);
-        return $query->fetch(PDO::FETCH_ASSOC);
-    }
-
-    public function getAllZones()
-    {
-        $sql = "SELECT * FROM " . $this->table;
-        $query = $this->conn->prepare($sql);
-        $query->execute();
+        $query->execute([$ville]);
         return $query->fetchAll(PDO::FETCH_ASSOC);
     }
 }

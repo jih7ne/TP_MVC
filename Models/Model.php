@@ -1,4 +1,5 @@
 <?php
+
 abstract class Model
 {
     private $host = "127.0.0.1";
@@ -6,6 +7,8 @@ abstract class Model
     private $username = "root";
     private $password = "";
     public $conn;
+    protected $table;
+    protected $primaryKey = 'id';
 
     public function __construct()
     {
@@ -31,9 +34,27 @@ abstract class Model
 
     public function getOne($id)
     {
-        $sql = "SELECT * FROM " . $this->table . " WHERE id = ?";
+        $sql = "SELECT * FROM " . $this->table . " WHERE " . $this->primaryKey . " = ?";
         $query = $this->conn->prepare($sql);
         $query->execute([$id]);
         return $query->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function create($data)
+    {
+        $columns = implode(', ', array_keys($data));
+        $placeholders = ':' . implode(', :', array_keys($data));
+        
+        $sql = "INSERT INTO " . $this->table . " ($columns) VALUES ($placeholders)";
+        $query = $this->conn->prepare($sql);
+        return $query->execute($data);
+    }
+
+    public function delete($id)
+    {
+        $sql = "DELETE FROM " . $this->table . " WHERE " . $this->primaryKey . " = ?";
+        $query = $this->conn->prepare($sql);
+        return $query->execute([$id]);
+    }
 }
+?>
